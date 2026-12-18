@@ -1,0 +1,546 @@
+@import "tailwindcss";
+
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  --font-heading: 'Rubik Spray Paint', sans-serif;
+  --font-mono: "Courier Prime", monospace;
+  --font-sans: "Courier Prime", monospace;
+  --color-canvas: #FFE14D;
+  --color-ink: #111111;
+  --color-tomato: #E8432E;
+  --color-cobalt: #2F6BFF;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    background-color: #FFE14D;
+    color: #111111;
+    font-family: "Courier Prime", monospace;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100dvh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  ::selection {
+    background-color: #2F6BFF;
+    color: #FFE14D;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes furnitureFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-furniture-fade {
+  animation: furnitureFadeIn 200ms ease-out;
+}
+
+@keyframes contactWordRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-contact-word {
+  opacity: 0;
+  animation: contactWordRise 280ms ease-out forwards;
+}
+
+@keyframes cartBump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-cart-bump {
+  animation: cartBump 250ms ease-out;
+}
+
+@keyframes orderItemDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-65dvh);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(10px);
+  }
+  84% {
+    opacity: 1;
+    transform: translateY(-6px);
+  }
+  93% {
+    opacity: 1;
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-order-drop {
+  animation: orderItemDrop 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -24px, 0);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--confetti-drift, 0px), 102dvh, 0);
+  }
+}
+
+.animate-confetti-dot {
+  animation: confettiFall 1500ms linear both;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  body *:not(input):not(textarea):not(select) {
+    cursor: none !important;
+  }
+
+  input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    cursor: text !important;
+  }
+}
+
+@keyframes hover-spring-table {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  15% {
+    transform: scale(1.04) rotate(6deg);
+  }
+  32% {
+    transform: scale(1.04) rotate(-5.2deg);
+  }
+  50% {
+    transform: scale(1.04) rotate(3.6deg);
+  }
+  68% {
+    transform: scale(1.04) rotate(-2deg);
+  }
+  84% {
+    transform: scale(1.04) rotate(0.9deg);
+  }
+  100% {
+    transform: scale(1.04) rotate(0deg);
+  }
+}
+
+@keyframes hover-balloon-chair {
+  0% {
+    transform: scaleX(1) scaleY(1);
+  }
+  30% {
+    transform: scaleX(1.08) scaleY(0.9);
+  }
+  65% {
+    transform: scaleX(1.05) scaleY(1.05);
+  }
+  100% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes hover-fur-sofa {
+  0% {
+    transform: scale(1) translateX(0px);
+  }
+  20% {
+    transform: scale(1.03) translateX(-2px);
+  }
+  40% {
+    transform: scale(1.03) translateX(2px);
+  }
+  60% {
+    transform: scale(1.03) translateX(-2px);
+  }
+  80% {
+    transform: scale(1.03) translateX(2px);
+  }
+  100% {
+    transform: scale(1.04) translateX(0px);
+  }
+}
+
+@keyframes hover-garlic-bean-bag {
+  0% {
+    transform: scaleX(1) scaleY(1) rotate(0deg);
+  }
+  35% {
+    transform: scaleX(1.06) scaleY(0.88) rotate(2deg);
+  }
+  70% {
+    transform: scaleX(1.03) scaleY(1.05) rotate(-0.8deg);
+  }
+  100% {
+    transform: scale(1.04) rotate(0deg);
+  }
+}
+
+@keyframes hover-plush {
+  0% {
+    transform: scaleX(1) scaleY(1) rotate(0deg);
+  }
+  30% {
+    transform: scaleX(1.06) scaleY(0.92) rotate(-4deg);
+  }
+  65% {
+    transform: scaleX(1.04) scaleY(0.96) rotate(4deg);
+  }
+  100% {
+    transform: scale(1.04) rotate(0deg);
+  }
+}
+
+@keyframes hover-knot-lamp {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  20% {
+    transform: scale(1.04);
+    filter: brightness(1.3);
+  }
+  42% {
+    transform: scale(1.04);
+    filter: brightness(0.9);
+  }
+  68% {
+    transform: scale(1.04);
+    filter: brightness(1.25);
+  }
+  100% {
+    transform: scale(1.04);
+    filter: brightness(1);
+  }
+}
+
+@keyframes hover-cactus-lamp {
+  0% {
+    transform: scale(1.04);
+    filter: brightness(1) saturate(1);
+  }
+  50% {
+    transform: scale(1.04);
+    filter: brightness(1.15) saturate(1.2);
+  }
+  100% {
+    transform: scale(1.04);
+    filter: brightness(1) saturate(1);
+  }
+}
+
+@keyframes hover-spiky-mirror {
+  0% {
+    transform: scale(1);
+  }
+  25%,
+  100% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes hover-spiky-shine {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(120%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes hover-flower-installation {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  33% {
+    transform: scale(1.04) rotate(-8deg);
+  }
+  68% {
+    transform: scale(1.04) rotate(5deg);
+  }
+  100% {
+    transform: scale(1.04) rotate(0deg);
+  }
+}
+
+@keyframes hover-meadow-rug {
+  0% {
+    transform: scale(1) skewX(0deg);
+  }
+  25% {
+    transform: scale(1.02) skewX(1.5deg);
+  }
+  55% {
+    transform: scale(1.02) skewX(-1.5deg);
+  }
+  80% {
+    transform: scale(1.03) skewX(0.8deg);
+  }
+  100% {
+    transform: scale(1.04) skewX(0deg);
+  }
+}
+
+@keyframes hover-macaroni-rug {
+  0% {
+    transform: scale(1) rotate(0deg) translateX(0px);
+  }
+  35% {
+    transform: scale(1.04) rotate(2deg) translateX(6px);
+  }
+  70% {
+    transform: scale(1.04) rotate(-1.5deg) translateX(-4px);
+  }
+  100% {
+    transform: scale(1.04) rotate(0deg) translateX(0px);
+  }
+}
+
+@keyframes hover-nail-clipper-rug {
+  0% {
+    transform: scale(1);
+  }
+  22% {
+    transform: scaleX(1.04) scaleY(0.94);
+  }
+  45% {
+    transform: scale(1.04);
+  }
+  68% {
+    transform: scaleX(1.04) scaleY(0.94);
+  }
+  100% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes hover-hammer {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  35% {
+    transform: scale(1.04) rotate(-25deg);
+  }
+  70% {
+    transform: scale(1.04) rotate(10deg);
+  }
+  100% {
+    transform: scale(1.04) rotate(0deg);
+  }
+}
+
+@keyframes hover-chair-table {
+  0% {
+    transform: scale(1) translateX(0px);
+  }
+  45% {
+    transform: scale(1.04) translateX(6px);
+  }
+  100% {
+    transform: scale(1.04) translateX(0px);
+  }
+}
+
+@keyframes hover-sauna-tile-table {
+  0% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+  45% {
+    transform: scale(1.04) rotate(1deg);
+    filter: brightness(1.12);
+  }
+  100% {
+    transform: scale(1.04) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes hover-drawer-unit {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  28% {
+    transform: scaleX(1.02) scaleY(1.04) rotate(-1.5deg);
+  }
+  62% {
+    transform: scaleX(1.02) scaleY(1.04) rotate(1.5deg);
+  }
+  100% {
+    transform: scale(1.04) rotate(0deg);
+  }
+}
+
+@keyframes hover-grid-shelf {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes hover-tuesday-glass {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  30% {
+    transform: scale(1.04) rotate(8deg);
+  }
+  62% {
+    transform: scale(1.04) rotate(-4deg);
+  }
+  84% {
+    transform: scale(1.04) rotate(1.5deg);
+  }
+  100% {
+    transform: scale(1.04) rotate(0deg);
+  }
+}
+
+@keyframes hover-incense-holder {
+  0% {
+    transform: scale(1) translateY(0px) rotate(0deg);
+  }
+  22% {
+    transform: scale(1.04) translateY(-6px) rotate(-2deg);
+  }
+  45% {
+    transform: scale(1.04) translateY(0px) rotate(1.5deg);
+  }
+  68% {
+    transform: scale(1.04) translateY(-6px) rotate(-1.5deg);
+  }
+  100% {
+    transform: scale(1.04) translateY(0px) rotate(0deg);
+  }
+}
+
+@keyframes hover-candle-set {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  25% {
+    transform: scale(1.03);
+    filter: brightness(1.15);
+  }
+  50% {
+    transform: scale(1.03);
+    filter: brightness(0.95);
+  }
+  75% {
+    transform: scale(1.03);
+    filter: brightness(1.1);
+  }
+  100% {
+    transform: scale(1.04);
+    filter: brightness(1);
+  }
+}
+
+@keyframes hover-tin-lighter {
+  0% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+  35% {
+    transform: scale(1.05) rotate(-12deg);
+    filter: brightness(1.22);
+  }
+  100% {
+    transform: scale(1.04) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-furniture-fade {
+    animation: none;
+  }
+
+  .animate-contact-word {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .animate-cart-bump,
+  .animate-order-drop,
+  .animate-confetti-dot {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+

@@ -1,0 +1,8 @@
+{
+  "name": "ETS-BRTS",
+  "description": "ETS-BRTS (etse buretse) — a spatial furniture exhibition.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
